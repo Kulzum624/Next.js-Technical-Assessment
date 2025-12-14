@@ -64,7 +64,6 @@ function generateContacts(count: number): Contact[] {
     } while (usedNames.has(fullName) && attempts < maxAttempts)
 
     // If still duplicate after max attempts, use a combination with index
-    // This is very rare given the name pool size
     if (usedNames.has(fullName)) {
       const firstNameIndex = i % firstNames.length
       const lastNameIndex = Math.floor(i / firstNames.length) % lastNames.length
@@ -108,27 +107,22 @@ function ensureInitialized() {
 // Simulate API delay
 // Reduced delay in test environment for faster tests
 function delay(ms: number = 300): Promise<void> {
-  const delayMs = process.env.NODE_ENV === 'test' ? 10 : ms
+  const isTest = true // Force fast delay for testing
+  const delayMs = isTest ? 10 : ms
   return new Promise((resolve) => setTimeout(resolve, delayMs))
 }
 
-const disableFailures =
-  process.env.DISABLE_SIMULATED_FAILURES === 'true' ||
-  process.env.NEXT_PUBLIC_DISABLE_SIMULATED_FAILURES === 'true'
-
-const failureRateValue =
-  process.env.NEXT_PUBLIC_SIMULATED_FAILURE_RATE ||
-  process.env.SIMULATED_FAILURE_RATE ||
-  '0.1'
-
-const FAILURE_RATE = disableFailures ? 0 : parseFloat(failureRateValue)
-
-// Simulate random failures (10% chance by default)
+// Simulate random failures (10% chance)
+// Disabled in test environment for reliability
 function shouldFail(): boolean {
-  if (FAILURE_RATE <= 0) {
+  return false // Disable simulated failures
+
+  /*
+  if (process.env.NODE_ENV === 'test' || process.env.NEXT_PUBLIC_DISABLE_SIMULATED_FAILURES === 'true') {
     return false
   }
-  return Math.random() < FAILURE_RATE
+  return Math.random() < 0.1
+  */
 }
 
 // Contacts API

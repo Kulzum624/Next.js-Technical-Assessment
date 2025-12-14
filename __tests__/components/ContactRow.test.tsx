@@ -14,7 +14,13 @@ const mockContact: Contact = {
 
 describe('ContactRow', () => {
   it('should render contact information', () => {
-    render(<ContactRow contact={mockContact} isSelected={false} onSelect={jest.fn()} />)
+    render(
+      <table>
+        <tbody>
+          <ContactRow contact={mockContact} isSelected={false} onSelect={jest.fn()} />
+        </tbody>
+      </table>
+    )
 
     expect(screen.getByText('John Doe')).toBeInTheDocument()
     expect(screen.getByText('john@example.com')).toBeInTheDocument()
@@ -24,9 +30,15 @@ describe('ContactRow', () => {
 
   it('should call onSelect when clicked', async () => {
     const handleSelect = jest.fn()
-    render(<ContactRow contact={mockContact} isSelected={false} onSelect={handleSelect} />)
+    render(
+      <table>
+        <tbody>
+          <ContactRow contact={mockContact} isSelected={false} onSelect={handleSelect} />
+        </tbody>
+      </table>
+    )
 
-    const row = screen.getByRole('button')
+    const row = screen.getByRole('row', { name: /John Doe/i })
     await userEvent.click(row)
 
     expect(handleSelect).toHaveBeenCalledWith(mockContact)
@@ -34,9 +46,15 @@ describe('ContactRow', () => {
 
   it('should call onSelect when Enter is pressed', async () => {
     const handleSelect = jest.fn()
-    render(<ContactRow contact={mockContact} isSelected={false} onSelect={handleSelect} />)
+    render(
+      <table>
+        <tbody>
+          <ContactRow contact={mockContact} isSelected={false} onSelect={handleSelect} />
+        </tbody>
+      </table>
+    )
 
-    const row = screen.getByRole('button')
+    const row = screen.getByRole('row', { name: /John Doe/i })
     await userEvent.type(row, '{Enter}')
 
     expect(handleSelect).toHaveBeenCalledWith(mockContact)
@@ -44,11 +62,15 @@ describe('ContactRow', () => {
 
   it('should apply selected styling when isSelected is true', () => {
     const { container } = render(
-      <ContactRow contact={mockContact} isSelected={true} onSelect={jest.fn()} />
+      <table>
+        <tbody>
+          <ContactRow contact={mockContact} isSelected={true} onSelect={jest.fn()} />
+        </tbody>
+      </table>
     )
 
     const row = container.querySelector('tr')
-    expect(row).toHaveClass('bg-blue-50')
+    expect(row).toHaveClass('bg-blue-200')
   })
 })
 

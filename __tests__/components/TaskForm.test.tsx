@@ -25,6 +25,16 @@ describe('TaskForm', () => {
     await waitFor(() => {
       expect(handleSubmit).toHaveBeenCalledWith('Test Task', 'Test Description')
     })
+
+    // Wait for the form to be reset to ensure all state updates (including finally block) are completed
+    await waitFor(() => {
+      expect(screen.getByLabelText(/title/i)).toHaveValue('')
+    })
+
+    // Also wait for submitting state to reset (prevents act warnings)
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /create/i })).toBeEnabled()
+    })
   })
 
   it('should show error when title is empty', async () => {

@@ -12,8 +12,8 @@ test.describe('Contacts & Tasks Manager', () => {
 
   test('should load and display contacts', async ({ page }) => {
     await expect(page.getByRole('table')).toBeVisible()
-  const rowCount = await page.getByRole('row').count();
-  expect(rowCount).toBeGreaterThanOrEqual(2); // Header + at least 1 contact
+    const rowCount = await page.getByRole('row').count();
+    expect(rowCount).toBeGreaterThanOrEqual(2); // Header + at least 1 contact
 
   })
 
@@ -56,7 +56,7 @@ test.describe('Contacts & Tasks Manager', () => {
     await firstContact.click()
 
     // Check if tasks panel shows contact name
-    await expect(page.getByText(/tasks for/i)).toBeVisible()
+    await expect(page.getByText(/Tasks for/i)).toBeVisible()
   })
 
   test('should create a task', async ({ page }) => {
@@ -125,7 +125,7 @@ test.describe('Contacts & Tasks Manager', () => {
 
   test('should handle error states with retry', async ({ page }) => {
     const retryButton = page.getByRole('button', { name: /retry/i })
-    
+
     // If error occurs, retry button should be visible
     if (await retryButton.isVisible({ timeout: 2000 }).catch(() => false)) {
       await retryButton.click()
